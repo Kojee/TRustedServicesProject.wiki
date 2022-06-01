@@ -77,13 +77,14 @@ La cartella verrà scaricata automaticamente.
 ### Compilazione 
 All'interno della cartella, appena scaricata, è incluso il file `.jar` per eseguire il software. Nel caso in cui si voglia compilare il file sorgente per ricreare il file, eseguire le seguenti istruzioni:  
 - posizionarsi con il CMD nella cartella della repository
-- lanciare il comando `$ cd .\out\production\TrustedService\`
-- lanciare il comando `$ jar cfm TrustedService.jar .\Manifest.txt *`
-verrà creato il file `TrustedService.jar`  
+- lanciare il comando `$ cd .\out\artifacts\TrustedServiceProject_jar\`
+- lanciare il comando `$ jar cfm TrustedServiceProject.jar .\Manifest.txt *`
+verrà creato il file `TrustedServiceProject.jar`  
 
 # Avvio del Software
 ## Esecuzione del file `.jar`
-- tramite riga di comando lanciare `$ java -jar TrustedService.jar` per avviare il software.  
+- tramite riga di comando lanciare `$ java -jar TrustedServiceProject.jar` per avviare il software 
+- oppure avviare il file `.jar` solo cliccandoci sopra    
 
 # Realizzazione del Software
 ## Use Cases
