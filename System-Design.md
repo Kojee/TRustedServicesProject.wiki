@@ -1,6 +1,5 @@
-# System Design
-## Use Cases  
-![2022-06-01 (4)](https://user-images.githubusercontent.com/106529209/171418262-9f13abb5-f36d-470e-9768-532ffc11238b.png)
+# Use Cases  
+![2022-06-01 (5)](https://user-images.githubusercontent.com/106529209/171426538-ff04a837-9ede-417f-8a80-97df06409493.png)
 
 
 - Seleziona stato del servizio  
@@ -23,7 +22,7 @@
 
 L'utente può decidere cosa selezionare o deselezionare tra le quattro opzioni e quando eseguire il *query servizi*
 
-## Domain Model
+# Domain Model
 ![2022-06-01 (1)](https://steemitimages.com/700x700/https://user-images.githubusercontent.com/106529209/171359923-2f09ec64-1caf-4ac5-9d9e-1ff7de2ea053.png)  
 
 - Tutti i filtri si occupano di mostrare all'utente la lista delle rispettive entità. 
@@ -33,7 +32,7 @@ L'utente può decidere cosa selezionare o deselezionare tra le quattro opzioni e
 > Ad esempio, se scelgo Italia dal Country Filter, il Service Filter si occupa di avvisare i restanti filtri in modo che questi selezionino le loro liste di entità per mostrare solo quelle compatibili con la country Italia.
 - Tramite il Service Filter, l'utente può richiedere la lista dei servizi.  
 
-## Sequence Diagram
+# Sequence Diagram
 
 ![2022-06-01 (2)](https://user-images.githubusercontent.com/106529209/171364397-05595b7a-8d95-44a6-aa8a-7e673f1cf4b6.png)
 
