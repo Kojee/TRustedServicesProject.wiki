@@ -86,5 +86,8 @@ verrà creato il file `TrustedServiceProject.jar`
 - tramite riga di comando lanciare `$ java -jar TrustedServiceProject.jar` per avviare il software 
 - oppure avviare il file `.jar` solo cliccandoci sopra    
 
-# Realizzazione del Software
-## Use Cases
+
+
+
+
+
