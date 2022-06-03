@@ -34,6 +34,23 @@ L'utente può decidere cosa selezionare o deselezionare tra le quattro opzioni e
 
 # Sequence Diagram
 
-![2022-06-01 (2)](https://user-images.githubusercontent.com/106529209/171364397-05595b7a-8d95-44a6-aa8a-7e673f1cf4b6.png)
+![2022-06-03](https://user-images.githubusercontent.com/106529209/171883937-86fae400-9399-4844-bde8-f818ed30af1c.png)
+
+
+# Design Model  
+
+![2022-06-03 (1)](https://user-images.githubusercontent.com/106529209/171884554-4a8d1efa-2980-4433-885d-56d312d23690.png)
+
+> Per il design model è stato scelto di applicare il pattern MVC per dividere le responsabilità di UI, gestione eventi (utente/modello) e business logic. 
+- La business logic è gestita nei models, in questo caso le varie classi Filter. 
+- Le azioni dell'utente e eventuali eventi scatenati dai models sono gestiti dai controllers. 
+- Le view gestiscono la UI, e vengono mantenute, aggiornate dal controller in caso di modifiche e fatte partire dalla business logic.  
+
+> La logica relativa alle query sull'API è incapsulata nell'interfaccia ITrustedServiceAPI, di cui esiste una classe implementante, ovvero HttpTrustedServiceAPI. 
+- Ogni Model contiene al suo interno un riferimento all'interfaccia in modo da poter richiamare il relativo metodo per ottenere le proprie entità. 
+- I vari metodi di ITrustedServiceAPI accettano un'interfaccia IFilter per poter eseguire le varie query filtrate.  
+
+> Esiste una gerarchia tra models, ovvero i filtri "minori" sono visibili al ServiceFilter per facilitare l'aggiornamento delle entità selezionabili quando in un filtro viene selezionata una data entità.  
+> Ad esempio, se seleziono una specifica country, CountryFilter lancia l'evento SelectionUpdated. Tale evento è gestito da ServiceFilter che notificherà gli altri Filter di aggiornare le proprie liste di entità selezionabili.
 
 
