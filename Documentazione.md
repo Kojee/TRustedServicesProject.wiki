@@ -1,20 +1,29 @@
 # Windows   
 ## Installazione *Java Runtime Environment*
 - Collegarsi al seguente sito di java https://www.java.com/it/download/
-- premere su `download di java`  
-- accettare e avviare il download
->
-- a download completato, aprire il pacchetto `.exe` appena scaricato
-- premere `Sí`, `Installa` e infine `OK`
-- attendere finché il tutto venga installato e poi premere su `Chiudi` per chiudere la finestra  
+- Premere il pulsante **Download di Java**
+- Accettare e avviare il download
+- A download completato, eseguire il file `.exe` appena scaricato
+- Premere `Sí`, `Installa` e infine `OK`
+- Attendere finché il tutto venga installato e poi premere su `Chiudi` per chiudere la finestra
+
+Verificare che le variabili d'ambiente siano state impostate:
+1. Aprire il cmd
+2. Eseguire java -version
+3. Verificare che il comando venga riconosciuto
 
 ## Necessario solo per compilazione - Installazione *Java Development Kit*
-- premere il seguente link https://download.oracle.com/java/18/latest/jdk-18_windows-x64_bin.exe per avviare il download 
-- una volta terminato, aprire il pacchetto `.exe` appena scaricato
-- premere `Sì` in modo tale che avvenga l'installazione
-- premere `Next`
-- premere `Charge` se si vuole modificare la cartella di destinazione, altrimenti premere ancora `Next`
-- premere `Close`  
+- Premere il seguente link https://download.oracle.com/java/18/latest/jdk-18_windows-x64_bin.exe per avviare il download 
+- Una volta terminato, aprire il pacchetto `.exe` appena scaricato
+- Premere `Sì` in modo tale che avvenga l'installazione
+- Premere `Next`
+- Premere `Charge` se si vuole modificare la cartella di destinazione, altrimenti premere ancora `Next`
+- Premere `Close`  
+
+Verificare che le variabili d'ambiente siano state impostate:
+1. Aprire il cmd
+2. Eseguire javac -version
+3. Verificare che il comando venga riconosciuto
 
 ## Impostare le variabili d'ambiente
 Per eseguire i file .jar conviene impostare le variabili d'ambiente di Windows
