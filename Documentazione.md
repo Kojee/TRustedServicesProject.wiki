@@ -83,7 +83,6 @@ La cartella verrà scaricata automaticamente.
 
 # Compilazione
 ## Windows
-## Compilazione
 ### Maven
 1. Scaricare maven da https://maven.apache.org/download.cgi (Scaricare il binary zip archive)
 2. Estrarre il contenuto del file zip scaricato
