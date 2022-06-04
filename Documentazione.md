@@ -1,5 +1,6 @@
-# Windows   
-## Installazione *Java Development Kit*
+# Prerequisiti
+## Windows   
+### Installazione *Java Development Kit*
 - Premere il seguente link https://download.oracle.com/java/18/latest/jdk-18_windows-x64_bin.exe per avviare il download 
 - Una volta terminato, aprire il pacchetto `.exe` appena scaricato
 - Premere `Sì` in modo tale che avvenga l'installazione
@@ -12,7 +13,7 @@ Verificare che le variabili d'ambiente siano state impostate:
 2. Eseguire `javac -version`
 3. Verificare che il comando venga riconosciuto
 
-## Impostare le variabili d'ambiente
+### Impostare le variabili d'ambiente
 In caso al passo precedente il comando `javac -version` non venga riconosciuto, potrebbe essere necessario impostare le variabili d'ambiente di Windows
 1. Aprire il menu `Start` di Windows
 2. Aprire le `Impostazioni` e premere su `Sistema`
@@ -32,8 +33,8 @@ All'interno della cartella, appena scaricata, è incluso il file `.jar` per eseg
 - lanciare il comando ~`$ jar cfm TrustedServiceProject.jar .\Manifest.txt *`~
 verrà creato il file `TrustedServiceProject.jar`  
 
-# Mac 
-## Installazione *Java Development Kit* 
+## Mac 
+### Installazione *Java Development Kit* 
 - collegarsi alla seguente pagina https://www.oracle.com/java/technologies/downloads/#jdk18-mac
    1. se si possiede un Mac dotato di processore **Intel**, premere sul link di download corrispondente alla voce `x64 DMG Installer`
    2. se si possiede un Mac dotato di chip della famiglia **Apple**, premere sul link di download corrispondente alla voce `Arm 64 DMG Installer`
@@ -43,8 +44,8 @@ verrà creato il file `TrustedServiceProject.jar`
 - immettere la `password di amministrazione` del Mac quando richiesta
 - premere `Installa software` e premere `Chiudi`
 
-# Linux 
-## Installazione *Java Development Kit*
+## Linux 
+### Installazione *Java Development Kit*
 - impartire il comando da terminale `$ sudo apt install default-jdk` 
 - verificare la corretta installazione e la versione con il comando `$ javac - version`
 
