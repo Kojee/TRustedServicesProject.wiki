@@ -36,6 +36,18 @@ L'utente può decidere cosa selezionare o deselezionare tra le quattro opzioni e
 
 ![2022-06-03](https://user-images.githubusercontent.com/106529209/171883937-86fae400-9399-4844-bde8-f818ed30af1c.png)
 
+Si divide in tre parti principali:
+- View
+- Controller
+- Filter
+> Collegati al TrustedServiceAPI
+
+1. Lo User può scegliere di selezionare una o più `Country`, uno o più `Provider`, uno o più `Tipi` e uno o più `Stati`.  
+2. Ogni entità chiamerà il proprio `Controller` che, emetterà un evento al proprio `Filtro` e quest'ultimo analizzerà le scelte selezionate e quelle selezionabili e le rimanderà nella *View*, tramite il `Controller`.  
+3. Nel frattempo il *Filtro* emetterà un evento verso il `Service Filter` che avrà il compito di aggiornare i *Filtri* rimanenti e collegarsi a ciascun *Controller* per poi aggiornare ciascuna *View*.
+4. Dopo aver ripetuto i primi tre punti finché vuole lo User, si seleziona il `ServiceView`. Esso si collegherà al proprio *Controller* che a sua volta chiama il proprio *Filtro* e che infine chiamerà la `TrustedServiceAPI`. 
+   - In base alle scelte fatte, la API mostrerà i servizi compatibili, chiamando il *Controller* che a sua volta emetterà un evento al `ServiceView`.
+
 
 # Design Model  
 
