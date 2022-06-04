@@ -1,6 +1,6 @@
 # Windows   
 ## Installazione *Java Runtime Environment*
-- collegarsi al seguente sito di java https://www.java.com/it/download/
+- Collegarsi al seguente sito di java https://www.java.com/it/download/
 - premere su `download di java`  
 - accettare e avviare il download
 >
@@ -8,7 +8,7 @@
 - premere `Sí`, `Installa` e infine `OK`
 - attendere finché il tutto venga installato e poi premere su `Chiudi` per chiudere la finestra  
 
-## Installazione *Java Development Kit*
+## Necessario solo per compilazione - Installazione *Java Development Kit*
 - premere il seguente link https://download.oracle.com/java/18/latest/jdk-18_windows-x64_bin.exe per avviare il download 
 - una volta terminato, aprire il pacchetto `.exe` appena scaricato
 - premere `Sì` in modo tale che avvenga l'installazione
