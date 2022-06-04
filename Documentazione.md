@@ -63,10 +63,10 @@ La cartella verrà scaricata automaticamente.
 1. Scaricare maven da https://maven.apache.org/download.cgi (Scaricare il binary zip archive)
 2. Estrarre il contenuto del file zip scaricato
 3. Aggiungere la cartella bin contenuta nella cartella estratta alla variabile PATH
-  - Ad esempio, se lo zip è stato estratto in C:\Program Files\, aggiungere alla variabile PATH la seguente stringa: `C:\Program Files\apache-maven-3.8.5\bin`
+    - Ad esempio, se lo zip è stato estratto in C:\Program Files\, aggiungere alla variabile PATH la seguente stringa: `C:\Program Files\apache-maven-3.8.5\bin`
 4. Navigare fino alla cartella principale del progetto
 5. Eseguire `mvn package`
- - In caso il comando non venga riconosciuto, riavviare la shell
+    - In caso il comando non venga riconosciuto, riavviare la shell
 6. Eseguire `java -jar .\target\TrustedServiceProject-1.0.jar`
 
 # Avvio del Software
