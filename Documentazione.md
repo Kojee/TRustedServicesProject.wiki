@@ -9,7 +9,7 @@
 
 Verificare che le variabili d'ambiente siano state impostate:
 1. Aprire il cmd
-2. Eseguire java -version
+2. Eseguire `java -version`
 3. Verificare che il comando venga riconosciuto
 
 ## Necessario solo per compilazione - Installazione *Java Development Kit*
@@ -22,7 +22,7 @@ Verificare che le variabili d'ambiente siano state impostate:
 
 Verificare che le variabili d'ambiente siano state impostate:
 1. Aprire il cmd
-2. Eseguire javac -version
+2. Eseguire `javac -version`
 3. Verificare che il comando venga riconosciuto
 
 ## Impostare le variabili d'ambiente
