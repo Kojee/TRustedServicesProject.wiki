@@ -117,7 +117,7 @@
 
 # Sequence Diagram
 ## CLI
-![CLI Sequence Diagram](https://user-images.githubusercontent.com/11331116/172041118-c846dc55-b8e2-406b-9c08-61dd6671a84b.svg)
+![SWENG_Exam_CLI_Sequence_Diagram drawio](https://user-images.githubusercontent.com/11331116/172045413-1c76b8d4-9fb5-4659-b29a-8c0c0cf7aeaa.png)
 
 Si divide in tre parti:
 - AppCLI: Inizalizza i filtri, gestisce gli input dell'utente e mostra i risultati in output.
@@ -126,7 +126,7 @@ Si divide in tre parti:
 
 
 ## GUI
-![SWENG_Exam_GUI_Sequence_Diagram drawio (2)](https://user-images.githubusercontent.com/11331116/172041345-d14f9416-ac11-4d7c-babe-2dccfd01da09.svg)
+![SWENG_Exam_GUI_Sequence_Diagram drawio](https://user-images.githubusercontent.com/11331116/172045455-91e8361c-c166-4a78-8ca5-acd686d9ce47.png)
 
 Si divide in tre parti principali:
 - View
@@ -141,7 +141,7 @@ Si divide in tre parti principali:
 3. Dopo aver ripetuto i primi due punti quanto necessario, l'utente andrà a richiedere i servizi tramite la ServiceView. Questa chiamerà il proprio Controller che a sua volta chiama il proprio Filter e che infine chiamerà la TrustedServiceAPI fornendo il filtro costruito andando a prendere le entità selezionate da tutti gli altri filtri (Country, Type, Provider, Status). In base al filtro impostato, TrustedServiceAPI ritornerà i servizi compatibili. ServiceFilter ritornerà i servizi a ServiceController che andrà ad aggiornare ServiceView.
 
 # Design Model  
-![SWENG_Exam_Design_Model drawio](https://user-images.githubusercontent.com/11331116/172045001-b549f1f0-22f2-478b-9d87-5d58118bae9a.svg)
+![SWENG_Exam_Design_Model drawio](https://user-images.githubusercontent.com/11331116/172045386-e8ad24ba-ee96-4148-9abd-1d9743535000.png)
 
 In questo design model possiamo vedere sia il pattern MVC utilizzato per il programma GUI, sia la classe AppCLI utilizzata per il programma CLI.
 
@@ -162,7 +162,7 @@ I models, ovvero le varie classi Filter, contengono le liste di servizi, selezio
 
 ServiceFilter contiene, oltre alla lista dei servizi, le istanze dei vari Filter. Questo per facilitare la composizione del filtro al momento della richiesta dei servizi, in quanto esso può recuperare le liste di entità selezionate dai vari filtri. Inoltre, è un Observer per poter gestire le modifiche alle liste di entità selezionate dei filtri.
 
-##CLI
+## CLI
 Le azioni dell'utente sono gestite dalla classe AppCLI. Questa contiene tutti i filter e si occupa di richiamarli in base al comando fornito dall'utente.
 La logica e struttura dei filter è poi la stessa definita al punto precedente. 
 
