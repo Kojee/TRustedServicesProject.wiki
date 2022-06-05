@@ -7,7 +7,7 @@ Nella cartella principale del progetto è contenuto il report HTML dei test.
 ## GUI
 | Summary | Pre-condition | Post-condition |
 |-|-|-|
-| L'utente avvai il programma senza una connessione a interne| Il pc dell'utente non è connesso a internet| Viene mostrato un messaggio d'errore relativo alla connessione internet mancante. Il programma si carica e le liste rimangonovuote.|
+| L'utente avvia il programma senza una connessione a internet| Il pc dell'utente non è connesso a internet| Viene mostrato un messaggio d'errore relativo alla connessione internet mancante. Il programma si carica e le liste rimangono vuote.|
 | L'utente avvia il programma lanciando il comando `java -jar .\target\TrustedServiceProject.jar`| Il programma è spento, l'utente si trova nella cartella principale del progetto. | Il programma si apre e mostra tutte le liste di entità selezionabili piene, quelle di entità selezionate vuote e quella dei servizi vuota. |
 |L'utente clicca un'entità delle nazioni selezionabili| Il programma è avviato. Nessun filtro è impostato.| L'entità selezionata passa nella tabella di nazioni selezionate e sparisce da quella di entità selezionabili. Le altre liste di entità selezionabili vengono filtrate in modo da mostrare solo entità compatibili |
 |L'utente clicca un'entità delle nazioni selezionate| Il programma è avviato. E' presente un'entità tra le nazioni selezionate.| L'entità selezionata passa nella tabella di nazioni selezionabili e sparisce da quella di nazioni selezionate. Le altre liste di entità selezionabili tornano a mostrare tutte le entità |
