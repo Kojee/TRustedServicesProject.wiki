@@ -1,5 +1,110 @@
 # Use Cases  
-![2022-06-01 (5)](https://user-images.githubusercontent.com/106529209/171426538-ff04a837-9ede-417f-8a80-97df06409493.png)
+![Copy of SWENG_Esam_Use_Cases drawio](https://user-images.githubusercontent.com/11331116/172043542-9c2a820b-1086-4fa6-a563-90d494e8da2f.svg)
+
+| Nome caso d'uso | Visualizza lista stati |
+| ----------- | ----------- |
+| Descrizione| L'utente carica la lista degli stati selezionabili |
+| Data| Lista stati selezionabili|
+| Stimulus | GUI: automatico, CLI: inserimento comando|
+| Response |  Viene mostrata la lista di stati selezionabili |
+| Comment | |
+
+| Nome caso d'uso | Visualizza lista nazioni|
+| ----------- | ----------- |
+| Descrizione| L'utente carica la lista delle nazioni selezionabili |
+| Data| Lista nazioni selezionabili|
+| Stimulus | GUI: automatico, CLI: inserimento comando|
+| Response |  Viene mostrata la lista di nazioni selezionabili |
+| Comment | |
+
+| Nome caso d'uso | Visualizza lista providers |
+| ----------- | ----------- |
+| Descrizione| L'utente carica la lista dei provider selezionabili|
+| Data| Lista providers selezionabili|
+| Stimulus | GUI: automatico, CLI: inserimento comando|
+| Response |  Viene mostrata la lista di providers selezionabili |
+| Comment | |
+
+| Nome caso d'uso | Visualizza lista tipi |
+| ----------- | ----------- |
+| Descrizione| L'utente carica la lista dei tipi selezionabili |
+| Data| Lista tipi selezionabili|
+| Stimulus | GUI: automatico, CLI: inserimento comando|
+| Response |   Viene mostrata la lista di tipi selezionabili |
+| Comment | |
+
+| Nome caso d'uso | Seleziona stato servizio |
+| ----------- | ----------- |
+| Descrizione| L'utente seleziona lo stato di servizio per cui vuole filtrare tra quelli selezionabili |
+| Data|  Lista stati servizio selezionati,  lista stati servizio selezionabili, stato servizio,|
+| Stimulus | GUI: click su stato servizio, CLI: immissione comando specificante stato servizio |
+| Response | Lo stato selezionato entra a far parte del filtro attivo, viene mostrato nella lista di stati servizio selezionati e rimosso da quella degli stati selezionabili|
+| Comment | |
+
+| Nome caso d'uso | Seleziona provider|
+| ----------- | ----------- |
+| Descrizione| L'utente seleziona il provider per cui vuole filtrare tra quelli selezionabili |
+| Data| Lista provider selezionati, lista provider selezionabili, provider|
+| Stimulus | GUI: click su provider, CLI: immissione comando specificante provider |
+| Response | Il provider selezionato entra a far parte del filtro attivo, viene mostrato nella lista di providers selezionati e rimosso da quella dei provider selezionabili |
+| Comment | |
+
+| Nome caso d'uso | Seleziona nazione |
+| ----------- | ----------- |
+| Descrizione| L'utente seleziona la nazione per cui vuole filtrare tra quelli selezionabili |
+| Data| Lista nazioni selezionabili, lista nazioni selezionabili, nazione |
+| Stimulus | GUI: click su nazione, CLI: immissione comando specificante nazione|
+| Response | La nazione selezionata entra a far parte del filtro attivo, viene mostrata nella lista di nazioni selezionate e rimossa da quella delle nazioni selezionabili |
+| Comment | |
+
+| Nome caso d'uso | Seleziona tipo servizio |
+| ----------- | ----------- |
+| Descrizione| L'utente seleziona il tipo di servizio per cui vuole filtrare tra quelli selezionabili |
+| Data| Lista tipi servizio selezionati, lista tipi servizio selezionabili, tipo servizio |
+| Stimulus | GUI: click su tipo servizio, CLI: immissione comando specificante tipo servizio|
+| Response | Il tipo selezionato entra a far parte del filtro attivo, viene mostrato nella lista di tipi selezionati e rimosso da quella dei tipi selezionabili |
+| Comment | |
+
+| Nome caso d'uso | Deseleziona stato servizio |
+| ----------- | ----------- |
+| Descrizione| L'utente seleziona lo stato di servizio che vuole rimuovere dal filtro attivo tra quelli selezionati |
+| Data| Lista stati selezionati, lista stati selezionabili, stato servizio |
+| Stimulus | GUI: click su stato servizio, CLI: immissione comando specificante stato servizio |
+| Response | Lo stato selezionato viene rimosso dal filtro attivo, viene rimosso dalla lista degli stati selezionati e aggiunto a quella degli stati selezionabili |
+| Comment | |
+
+| Nome caso d'uso | Deseleziona provider|
+| ----------- | ----------- |
+| Descrizione| L'utente seleziona il provider che vuole rimuovere dal filtro attivo tra quelli selezionati |
+| Data| Lista provider selezionati, lista provider selezionabili, provider|
+| Stimulus | GUI: click su provider, CLI: immissione comando specificante provider |
+| Response | Il provider selezionato viene rimosso dal filtro attivo, viene rimosso dalla lista dei provider selezionati e aggiunto a quella dei provider selezionabili |
+| Comment | |
+
+| Nome caso d'uso | Deseleziona nazione |
+| ----------- | ----------- |
+| Descrizione| L'utente seleziona la nazione che vuole rimuovere dal filtro attivo tra quelli selezionati |
+| Data| Lista nazioni selezionate, lista nazioni selezionabili, nazione|
+| Stimulus | GUI: click su nazione, CLI: immissione comando specificante nazione|
+| Response | La nazione selezionata viene rimossa dal filtro attivo, viene rimossa dalla lista delle nazioni selezionate e aggiunta a quella delle nazioni selezionabili |
+| Comment | |
+
+| Nome caso d'uso | Deseleziona tipo servizio |
+| ----------- | ----------- |
+| Descrizione| L'utente seleziona il tipo di servizio che vuole rimuovere dal filtro attivo tra quelli selezionati |
+| Data| Lista tipi selezionati, Lista tipi selezionabili, tipo servizio|
+| Stimulus | GUI: click su tipo servizio, CLI: immissione comando specificante tipo servizio|
+| Response | Il tipo selezionato viene rimosso dal filtro attivo, viene rimosso dalla lista degli stati selezionati e aggiunto a quella degli stati selezionabili |
+| Comment | |
+
+| Nome caso d'uso | Esegui query servizi |
+| ----------- | ----------- |
+| Descrizione| L'utente richiede la lista dei servizi |
+| Data| Lista servizi|
+| Stimulus | GUI: pressione pulsante, CLI: inserimento comando|
+| Response | Lista dei servizi, filtrata dal filtro attivo se presente|
+| Comment | Il caso d'uso è esteso dai casi d'uso di selezione e deselzione in quanto questi ne aumento la funzionalità andando a impostare il filtro|
+
 
 
 - Seleziona stato del servizio  
