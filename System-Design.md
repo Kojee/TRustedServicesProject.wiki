@@ -141,7 +141,7 @@ Si divide in tre parti principali:
 3. Dopo aver ripetuto i primi due punti quanto necessario, l'utente andrà a richiedere i servizi tramite la ServiceView. Questa chiamerà il proprio Controller che a sua volta chiama il proprio Filter e che infine chiamerà la TrustedServiceAPI fornendo il filtro costruito andando a prendere le entità selezionate da tutti gli altri filtri (Country, Type, Provider, Status). In base al filtro impostato, TrustedServiceAPI ritornerà i servizi compatibili. ServiceFilter ritornerà i servizi a ServiceController che andrà ad aggiornare ServiceView.
 
 # Design Model  
-![SWENG_Exam_Design_Model drawio](https://user-images.githubusercontent.com/11331116/172045386-e8ad24ba-ee96-4148-9abd-1d9743535000.png)
+![SWENG_Exam_Design_Model drawio (1)](https://user-images.githubusercontent.com/11331116/172060096-c03cdd5c-436b-42ec-9eb3-52690091f309.png)
 
 In questo design model possiamo vedere sia il pattern MVC utilizzato per il programma GUI, sia la classe AppCLI utilizzata per il programma CLI.
 
