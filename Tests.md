@@ -4,6 +4,25 @@
 Nella cartella principale del progetto è contenuto il report HTML dei test.
 
 # System Tests
+## GUI
+| Summary | Pre-condition | Post-condition |
+|-|-|-|
+| L'utente avvai il programma senza una connessione a interne| Il pc dell'utente non è connesso a internet| Viene mostrato un messaggio d'errore relativo alla connessione internet mancante. Il programma si carica e le liste rimangonovuote.|
+| L'utente avvia il programma lanciando il comando `java -jar .\target\TrustedServiceProject.jar`| Il programma è spento, l'utente si trova nella cartella principale del progetto. | Il programma si apre e mostra tutte le liste di entità selezionabili piene, quelle di entità selezionate vuote e quella dei servizi vuota. |
+|L'utente clicca un'entità delle nazioni selezionabili| Il programma è avviato. Nessun filtro è impostato.| L'entità selezionata passa nella tabella di nazioni selezionate e sparisce da quella di entità selezionabili. Le altre liste di entità selezionabili vengono filtrate in modo da mostrare solo entità compatibili |
+|L'utente clicca un'entità delle nazioni selezionate| Il programma è avviato. E' presente un'entità tra le nazioni selezionate.| L'entità selezionata passa nella tabella di nazioni selezionabili e sparisce da quella di nazioni selezionate. Le altre liste di entità selezionabili tornano a mostrare tutte le entità |
+|L'utente clicca un'entità dei tipi selezionabili| Il programma è avviato. Nessun filtro è impostato.| L'entità selezionata passa nella tabella di tipi selezionati e sparisce da quella di tipi selezionabili. Le altre liste di entità selezionabili vengono filtrate in modo da mostrare solo entità compatibili |
+|L'utente clicca un'entità dei tipi selezionati| Il programma è avviato. E' presente un'entità tra i tipi selezionati.| L'entità selezionata passa nella tabella di tipi selezionabili e sparisce da quella di tipi selezionati. Le altre liste di entità selezionabili tornano a mostrare tutte le entità |
+|L'utente clicca un'entità degli stati selezionabili| Il programma è avviato. Nessun filtro è impostato.| L'entità selezionata passa nella tabella di stati selezionati e sparisce da quella di stati selezionabili. Le altre liste di entità selezionabili vengono filtrate in modo da mostrare solo entità compatibili. |
+|L'utente clicca un'entità degli stati selezionati| Il programma è avviato. E' presente un'entità tra gli stati selezionati.| L'entità selezionata passa nella tabella di stati selezionabili e sparisce da quella di stati selezionati. Le altre liste di entità selezionabili tornano a mostrare tutte le entità |
+|L'utente clicca un'entità dei provider selezionabili| Il programma è avviato. Nessun filtro è impostato.| L'entità selezionata passa nella tabella di provider selezionati e sparisce da quella di provider selezionabili. Le altre liste di entità selezionabili vengono filtrate in modo da mostrare solo entità compatibili |
+|L'utente clicca un'entità dei provider selezionati| Il programma è avviato. E' presente un'entità tra i provider selezionati.| L'entità selezionata passa nella tabella di provider selezionabili e sparisce da quella di provider selezionati. Le altre liste di entità selezionabili tornano a mostrare tutte le entità |
+|L'utente preme il pulsante filtra senza nessun filtro attivo| Non c'è nessuna entità selezionata| La tabella dei servizi si popola con tutti i servizi disponibili |
+|L'utente preme il pulsante filtra con un filtro attivo sulle nazioni |E' selezionata la nazione Italy| La tabella dei servizi si popola con tutti e soli i servizi disponibili per la nazione Italy|
+|L'utente preme il pulsante filtra con un filtro attivo sui tipi |E' selezionato il tipo Timestamp| La tabella dei servizi si popola con tutti e soli i servizi disponibili per il tipo Timestamp|
+|L'utente preme il pulsante filtra con un filtro attivo sugli status |E' selezionato lo stato http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/withdrawn| La tabella dei servizi si popola con tutti e soli i servizi disponibili per lo stato http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/withdrawn|
+|L'utente preme il pulsante filtra con un filtro attivo sui providers | E' selezionato il provider Connect Solutions| La tabella dei servizi si popola con tutti e soli i servizi disponibili per il provider Connect Solutions|
+|L'utente preme il pulsante filtra con un filtro attivo su providers, nazioni, tipi e status | E' selezionato il provider 1&1 De-Mail GmbH, la nazione Germany, il tipo EqRDS e lo stato http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/withdrawn| La tabella dei servizi si popola con tutti e soli i servizi disponibili per il filtro impostato|
 ## CLI
 | Summary | Pre-condition | Post-condition |
 |-|-|-|
