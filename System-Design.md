@@ -105,28 +105,6 @@
 | Response | Lista dei servizi, filtrata dal filtro attivo se presente|
 | Comment | Il caso d'uso è esteso dai casi d'uso di selezione e deselzione in quanto questi ne aumento la funzionalità andando a impostare il filtro|
 
-
-
-- Seleziona stato del servizio  
-   - `include` Visualizza lista stati del servizio
-- Deseleziona stato del servizio
-   - `include` Visualizza lista stati del servizio
-- Selezione provider  
-   - `include` Visualizza lista providers
-- Deseleziona provider
-   - `include` Visualizza lista providers
-- Seleziona nazione  
-   - `include` Visualizza lista nazioni
-- Deseleziona nazione
-   - `include` Visualizza lista nazioni
-- Seleziona tipo di servizio  
-   - `include` Visualizza lista tipi
-- Deseleziona tipo di servizio
-   - `include` Visualizza lista tipi
-> Le varie *Selezioni* e *Deselezioni* sono collegate tramite `include` al *Filtra liste* e tramite `extend` al *Esegui query servizi*  
-
-L'utente può decidere cosa selezionare o deselezionare tra le quattro opzioni e quando eseguire il *query servizi*
-
 # Domain Model
 ![2022-06-01 (1)](https://steemitimages.com/700x700/https://user-images.githubusercontent.com/106529209/171359923-2f09ec64-1caf-4ac5-9d9e-1ff7de2ea053.png)  
 
