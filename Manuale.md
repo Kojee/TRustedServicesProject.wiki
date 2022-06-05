@@ -14,7 +14,7 @@ Il programma era originariamente stato pensato per essere eseguito in una GUI. D
 
 Per gestire gli eventi relativi alla modifica delle liste di selezione, si è scelto di usare l'observer pattern: i controller eseguono il subscribe sugli oggetti osservabili, i model, in modo da essere notificati di eventuali modifiche alle liste. Ad ogni notifica di modifica, il controller provvede ad aggiornare la relativa view. 
 
-Per gestire la logica delle query sull'API, si è scelto di astrarre l'API con un interfaccia (ITrustedServiceAPI) e di crearne un'implementazione HTTP (HttpTrustedServiceAPI). Questa classe implementa le funzioni definite dall'interfaccia in modo da eseguire richieste HTTP agli endpoint e di applicare i filtri forniti dai vari models.
+Per gestire la logica delle query sull'API, si è scelto di astrarre l'API con un interfaccia (ITrustedServiceAPI) e di crearne un'implementazione HTTP (HttpTrustedServiceAPI). Questa classe implementa le funzioni definite dall'interfaccia in modo da eseguire richieste HTTP agli endpoint e di applicare i filtri forniti dai vari models. E' stato scelto poi di eseguire un caricamento preventivo dei dati all'avvio per velocizzare le seguenti query, in modo da rendere l'applicazione più reattiva.
 
 Si è scelto di creare cinque models:
 - TypeFilter
