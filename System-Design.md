@@ -33,8 +33,16 @@ L'utente può decidere cosa selezionare o deselezionare tra le quattro opzioni e
 - Tramite il Service Filter, l'utente può richiedere la lista dei servizi.  
 
 # Sequence Diagram
+## CLI
+![CLI Sequence Diagram](https://user-images.githubusercontent.com/11331116/172041118-c846dc55-b8e2-406b-9c08-61dd6671a84b.svg)
+Si divide in tre parti:
+- AppCLI: Inizalizza i filtri, gestisce gli input dell'utente e mostra i risultati in output.
+- Filters: ricevono le richieste da AppCLI e provvedono a richiamare l'interfaccia dell'API per recuperare le entità richieste, fornendo eventuali filtri impostati dall'utente e provvedendo a notificare i subscriber agli eventi di modifica. ServiceFilter esegue il subscribe agli eventi di modifica dei vari Filter in modo che quando uno di questi subisce una modifica alle sue entità selezionate, le entità selezionabili degli altri filtri vengano filtrate di conseguenza. 
+- TrustedServiceAPI: interfaccia al servizio API delle Trusted List. Riceve in input un filtro e ritorna le entità selezionate.
 
-![2022-06-03](https://user-images.githubusercontent.com/106529209/171883937-86fae400-9399-4844-bde8-f818ed30af1c.png)
+
+## GUI
+![SWENG_Exam_GUI_Sequence_Diagram drawio (2)](https://user-images.githubusercontent.com/11331116/172041345-d14f9416-ac11-4d7c-babe-2dccfd01da09.svg)
 
 Si divide in tre parti principali:
 - View
