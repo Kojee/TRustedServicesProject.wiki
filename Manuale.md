@@ -122,8 +122,10 @@ La cartella verrà scaricata automaticamente.
 - Dopo aver scaricato il sorgente del progetto, navigare nella cartella `.\TrustedServicesProject\target\`
 - Eseguire doppio-clic sul file `TrustedServiceProject-1.0.jar`
 
-
-
+# Librerie usate
+- JUnit per eseguire gli unit tests
+- Swing per la realizzazione della GUI
+- GSON per deserializzare i JSON
 
 
 
