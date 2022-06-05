@@ -90,7 +90,7 @@ verrà creato il file `TrustedServiceProject.jar`
 ## Linux 
 ### Installazione *Java Development Kit*
 - impartire il comando da terminale `$ sudo apt install default-jdk` 
-- verificare la corretta installazione e la versione con il comando `$ javac - version`
+- verificare la corretta installazione e la versione con il comando `$ javac -version`
 
 # Download codice sorgente
 ## Tramite Git
