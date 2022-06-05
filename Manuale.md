@@ -156,6 +156,8 @@ sudo apt install maven
 2. Eseguire `mvn package`
 3. Eseguire `java -jar .\target\TrustedServiceProject-1.0.jar`
 
+## Compilare e generare JAR per versione CLI
+Per creare il jar della versione CLI dell'applicazione, sostituire `App` con `AppCLI` nel file `src/main/resources/META-INF/MANIFEST.MF`
 
 # Avvio del Software
 ## Esecuzione del file `.jar`
