@@ -163,18 +163,29 @@ Si divide in tre parti principali:
 3. Dopo aver ripetuto i primi due punti quanto necessario, l'utente andrà a richiedere i servizi tramite la ServiceView. Questa chiamerà il proprio Controller che a sua volta chiama il proprio Filter e che infine chiamerà la TrustedServiceAPI fornendo il filtro costruito andando a prendere le entità selezionate da tutti gli altri filtri (Country, Type, Provider, Status). In base al filtro impostato, TrustedServiceAPI ritornerà i servizi compatibili. ServiceFilter ritornerà i servizi a ServiceController che andrà ad aggiornare ServiceView.
 
 # Design Model  
-![2022-06-03 (1)](https://user-images.githubusercontent.com/106529209/171884554-4a8d1efa-2980-4433-885d-56d312d23690.png)
+![SWENG_Exam_Design_Model drawio](https://user-images.githubusercontent.com/11331116/172045001-b549f1f0-22f2-478b-9d87-5d58118bae9a.svg)
 
-> Per il design model è stato scelto di applicare il pattern MVC per dividere le responsabilità di UI, gestione eventi (utente/modello) e business logic. 
+In questo design model possiamo vedere sia il pattern MVC utilizzato per il programma GUI, sia la classe AppCLI utilizzata per il programma CLI.
+
+## GUI
+Il pattern MVC separa la logica della UI dalla business logic.
 - La business logic è gestita nei models, in questo caso le varie classi Filter. 
 - Le azioni dell'utente e eventuali eventi scatenati dai models sono gestiti dai controllers. 
 - Le view gestiscono la UI, e vengono mantenute, aggiornate dal controller in caso di modifiche e fatte partire dalla business logic.  
 
-> La logica relativa alle query sull'API è incapsulata nell'interfaccia ITrustedServiceAPI, di cui esiste una classe implementante, ovvero HttpTrustedServiceAPI. 
-- Ogni Model contiene al suo interno un riferimento all'interfaccia in modo da poter richiamare il relativo metodo per ottenere le proprie entità. 
-- I vari metodi di ITrustedServiceAPI accettano un'interfaccia IFilter per poter eseguire le varie query filtrate.  
+Le view estendono il JPanel della libreria Swing in modo da poter essere inserite nella GUI.
 
-> Esiste una gerarchia tra models, ovvero i filtri "minori" sono visibili al ServiceFilter per facilitare l'aggiornamento delle entità selezionabili quando in un filtro viene selezionata una data entità.  
-> Ad esempio, se seleziono una specifica country, CountryFilter lancia l'evento SelectionUpdated. Tale evento è gestito da ServiceFilter che notificherà gli altri Filter di aggiornare le proprie liste di entità selezionabili.
+I controller contengono sia la view sia il model in modo da poter:
+- aggiornare le view e gestire gli eventi delle tabelle e del pulsante
+- richiamare i metodi dei model e poter recuperare il contenuto delle liste per aggiornare le tabelle
+Inoltre estendono la classe Observer poichè si sottoscrivono agli eventi emessi dai models.
+
+I models, ovvero le varie classi Filter, contengono le liste di servizi, selezionabili e selezionati. Estendono la classe Subject poichè notificano i vari subscriber quando le liste vengono aggiornate. Contengono anche un'istanza di ITrustedServiceAPI per poter eseguire le query.
+
+ServiceFilter contiene, oltre alla lista dei servizi, le istanze dei vari Filter. Questo per facilitare la composizione del filtro al momento della richiesta dei servizi, in quanto esso può recuperare le liste di entità selezionate dai vari filtri. Inoltre, è un Observer per poter gestire le modifiche alle liste di entità selezionate dei filtri.
+
+##CLI
+Le azioni dell'utente sono gestite dalla classe AppCLI. Questa contiene tutti i filter e si occupa di richiamarli in base al comando fornito dall'utente.
+La logica e struttura dei filter è poi la stessa definita al punto precedente. 
 
 
