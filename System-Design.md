@@ -134,12 +134,13 @@ L'utente può decidere cosa selezionare o deselezionare tra le quattro opzioni e
 - L'utente tramite il filtro vede le entità e seleziona quelle da aggiungere/rimuovere dal filtro. 
 - L'aggiunta/rimozione di un entità a un filtro viene vista dal Service Filter, che è a conoscenza di tutti i filtri delle singole entità. 
 - Il Service Filter si occupa, ad ogni aggiunta/rimozione di entità dai filtri sottostanti, di avvisare gli altri filtri in modo che le entità selezionabili siano filtrate a loro volta. 
-> Ad esempio, se scelgo Italia dal Country Filter, il Service Filter si occupa di avvisare i restanti filtri in modo che questi selezionino le loro liste di entità per mostrare solo quelle compatibili con la country Italia.
+    - Ad esempio, se scelgo Italia dal Country Filter, il Service Filter si occupa di avvisare i restanti filtri in modo che questi selezionino le loro liste di entità per mostrare solo quelle compatibili con la country Italia.
 - Tramite il Service Filter, l'utente può richiedere la lista dei servizi.  
 
 # Sequence Diagram
 ## CLI
 ![CLI Sequence Diagram](https://user-images.githubusercontent.com/11331116/172041118-c846dc55-b8e2-406b-9c08-61dd6671a84b.svg)
+
 Si divide in tre parti:
 - AppCLI: Inizalizza i filtri, gestisce gli input dell'utente e mostra i risultati in output.
 - Filters: ricevono le richieste da AppCLI e provvedono a richiamare l'interfaccia dell'API per recuperare le entità richieste, fornendo eventuali filtri impostati dall'utente e provvedendo a notificare i subscriber agli eventi di modifica. ServiceFilter esegue il subscribe agli eventi di modifica dei vari Filter in modo che quando uno di questi subisce una modifica alle sue entità selezionate, le entità selezionabili degli altri filtri vengano filtrate di conseguenza. 
@@ -152,18 +153,16 @@ Si divide in tre parti:
 Si divide in tre parti principali:
 - View
 - Controller
-- Filter
+- Filter (Models)
 > Collegati al TrustedServiceAPI
 
-1. Lo User può scegliere di selezionare una o più `Country`, uno o più `Provider`, uno o più `Tipi` e uno o più `Stati`.  
-2. Ogni entità chiamerà il proprio `Controller` che, emetterà un evento al proprio `Filtro` e quest'ultimo analizzerà le scelte selezionate e quelle selezionabili e le rimanderà nella *View*, tramite il `Controller`.  
-3. Nel frattempo il *Filtro* emetterà un evento verso il `Service Filter` che avrà il compito di aggiornare i *Filtri* rimanenti e collegarsi a ciascun *Controller* per poi aggiornare ciascuna *View*.
-4. Dopo aver ripetuto i primi tre punti finché vuole lo User, si seleziona il `ServiceView`. Esso si collegherà al proprio *Controller* che a sua volta chiama il proprio *Filtro* e che infine chiamerà la `TrustedServiceAPI`. 
-   - In base alle scelte fatte, la API mostrerà i servizi compatibili, chiamando il *Controller* che a sua volta emetterà un evento al `ServiceView`.
-
+1. Lo User può scegliere di selezionare una o più Country, uno o più Provider, uno o più Tipi e uno o più Stati tramite le relative view.  
+2. Ogni View chiamerà il proprio Controller che a sua volta richiamerà il proprio Filter. Il Filter andrà a modificare le proprie lista di entità selezionate e selezionabili e notificherà i subscriber di eventuali modifiche.
+    - Un subscriber può essere il Controller che, ricevuta la notifica ,andrà ad aggiornare la View
+    - Un altro subscriber è il ServiceFilter, che si occupa poi di dire agli altri Filter di aggiornare le liste di entità selezionabili in modo da mostrare solo quelle compatibili con il filtro impostato
+3. Dopo aver ripetuto i primi due punti quanto necessario, l'utente andrà a richiedere i servizi tramite la ServiceView. Questa chiamerà il proprio Controller che a sua volta chiama il proprio Filter e che infine chiamerà la TrustedServiceAPI fornendo il filtro costruito andando a prendere le entità selezionate da tutti gli altri filtri (Country, Type, Provider, Status). In base al filtro impostato, TrustedServiceAPI ritornerà i servizi compatibili. ServiceFilter ritornerà i servizi a ServiceController che andrà ad aggiornare ServiceView.
 
 # Design Model  
-
 ![2022-06-03 (1)](https://user-images.githubusercontent.com/106529209/171884554-4a8d1efa-2980-4433-885d-56d312d23690.png)
 
 > Per il design model è stato scelto di applicare il pattern MVC per dividere le responsabilità di UI, gestione eventi (utente/modello) e business logic. 
