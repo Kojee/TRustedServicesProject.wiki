@@ -70,13 +70,7 @@ In caso al passo precedente il comando `javac -version` non venga riconosciuto, 
    2. Altrimenti cercare la cartella in cui è stato collocato il JDK e copiare l'indirizzo della cartella
 9. Premere su `OK`, ancora su `OK` e riavviare il sistema.  
 
-All'interno della cartella, appena scaricata, è incluso il file `.jar` per eseguire il software. Nel caso in cui si voglia compilare il file sorgente per ricreare il file, eseguire le seguenti istruzioni:  
-- posizionarsi con il CMD nella cartella della repository
-- lanciare il comando `$ cd .\out\artifacts\TrustedServiceProject_jar\`
-- lanciare il comando ~`$ jar cfm TrustedServiceProject.jar .\Manifest.txt *`~
-verrà creato il file `TrustedServiceProject.jar`  
-
-## Mac 
+## MacOS
 ### Installazione *Java Development Kit* 
 - collegarsi alla seguente pagina https://www.oracle.com/java/technologies/downloads/#jdk18-mac
    1. se si possiede un Mac dotato di processore **Intel**, premere sul link di download corrispondente alla voce `x64 DMG Installer`
@@ -87,10 +81,46 @@ verrà creato il file `TrustedServiceProject.jar`
 - immettere la `password di amministrazione` del Mac quando richiesta
 - premere `Installa software` e premere `Chiudi`
 
-## Linux 
+## Ubuntu / Debian 
 ### Installazione *Java Development Kit*
-- impartire il comando da terminale `$ sudo apt install default-jdk` 
-- verificare la corretta installazione e la versione con il comando `$ javac -version`
+Installare curl in caso non sia già presente:
+
+```
+sudo apt update
+sudo apt install -y curl wget
+```
+Scaricare OpenJDK 18
+
+```
+curl -O https://download.java.net/java/GA/jdk18/43f95e8614114aeaa8e8a5fcf20a682d/36/GPL/openjdk-18_linux-x64_bin.tar.gz
+```
+
+Estrarre il contenuto del tar.gz
+
+```
+tar xvf openjdk-18_linux-x64_bin.tar.gz
+```
+
+Spostare la cartella in /opt
+
+```
+sudo mv jdk-18 /opt/
+```
+
+Configurare l'ambiene Java
+
+```
+sudo tee /etc/profile.d/jdk18.sh <<EOF
+export JAVA_HOME=/opt/jdk-18
+export PATH=\$PATH:\$JAVA_HOME/bin
+EOF
+```
+
+Eseguire il source del profilo e aggiungere il comando java
+
+```
+source /etc/profile.d/jdk18.sh
+```
 
 # Download codice sorgente
 ## Tramite Git
@@ -112,6 +142,20 @@ La cartella verrà scaricata automaticamente.
 5. Eseguire `mvn package`
     - In caso il comando non venga riconosciuto, riavviare la shell
 6. Eseguire `java -jar .\target\TrustedServiceProject-1.0.jar`
+
+## Ubuntu / Debian
+### Maven
+Installare maven
+
+```
+sudo apt update
+sudo apt install maven
+```
+
+1. Navigare fino alla cartella principale del progetto.
+2. Eseguire `mvn package`
+3. Eseguire `java -jar .\target\TrustedServiceProject-1.0.jar`
+
 
 # Avvio del Software
 ## Esecuzione del file `.jar`
