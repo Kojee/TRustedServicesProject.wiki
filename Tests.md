@@ -1,5 +1,5 @@
 # Unit Tests
-![image](https://user-images.githubusercontent.com/11331116/172049746-1fedea1f-bef4-4aac-8cde-fa91839c6114.png)
+![image](https://user-images.githubusercontent.com/11331116/172066292-92a47f5b-c2c4-456f-9c87-7cd54c1cc4b1.png)
 
 Nella cartella principale del progetto è contenuto il report HTML dei test.
 
