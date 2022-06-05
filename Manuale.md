@@ -1,3 +1,46 @@
+# Overview
+Per la progettazione di questo programma è stato applicato il seguente flusso:
+1. Stesura use cases
+2. Creazione Domain Model
+3. Analisi Domain model per poter estrarre eventuali pattern da applicare e per capire come suddividere le varie entità del programma
+4. Creazione Internal Behaviour Diagram
+5. Creazione Design Model
+6. Codifica/Stesura unit tests
+
+Il programma era originariamente stato pensato per essere eseguito in una GUI. Da qui, si è scelto di utilizzare il pattern MVC per gestire gli eventi provenienti dall'utente:
+- Le view gestiscono gli input dell'utente e mostrano le modifiche applicate ai model. Esiste una view per ogni entità, e tutte le view contengono una tabella per mostrare le entità selezionabili e una tabella per mostrare le entità selezionate. Il click sulla riga di una tabella comporta lo spostamento dell'entità selezionata nella tabella opposta. La view dei servizi contiene solo una tabella e un pulsante. Alla pressione del pulsante, viene eseguita la query dei servizi basandosi sul contenuto delle tabelle delle entità selezionate nelle altre view.
+- I controller inviano ai model le richieste provenienti dalle view, e aggiornano le view quando i model vengono modificati. 
+- I model si occupano di eseguire la business logic e di mantenere i dati da mostrare nelle view.
+
+Per gestire gli eventi relativi alla modifica delle liste di selezione, si è scelto di usare l'observer pattern: i controller eseguono il subscribe sugli oggetti osservabili, i model, in modo da essere notificati di eventuali modifiche alle liste. Ad ogni notifica di modifica, il controller provvede ad aggiornare la relativa view. 
+
+Per gestire la logica delle query sull'API, si è scelto di astrarre l'API con un interfaccia (ITrustedServiceAPI) e di crearne un'implementazione HTTP (HttpTrustedServiceAPI). Questa classe implementa le funzioni definite dall'interfaccia in modo da eseguire richieste HTTP agli endpoint e di applicare i filtri forniti dai vari models.
+
+Si è scelto di creare cinque models:
+- TypeFilter
+- StatusFilter
+- CountryFilter
+- ProviderFilter
+- ServiceFilter
+
+E di organizzarli in modo che ServiceFilter abbia visione completa degli altri filtri. Questo per facilitare l'esecuzione della query sui servizi: avendo la visione di tutti i "sotto-filtri" e del loro contenuto, ServiceFilter può facilmente comporre il filtro da passare a ITrustedServiceAPI. Inoltre, esegue il subscribe sulle modifiche dei sotto-filtri, in modo che quando uno di questi subisce una modifica alle sue entità selezionate, ServiceFilter veda questa modifica e notifichi gli altri filtri in modo che aggiornino di conseguenza le loro entità selezionabili. Ad esempio: 
+1. In CountryFilter viene selezionata "Italy"
+2. ServiceFilter riceve la notifica
+3. ServiceFilter comunica agli altri filtri che è stata selezionala la Country "Italy"
+4. Gli altri filtri aggiornano le proprie entità selezionabili in modo da mostrare solo quelle compatibili con Country "Italy"
+
+In parallelo allo sviluppo della GUI con pattern MVC, è stata sviluppata anche una classe, AppCLI, per gestire gli eventi utente da CLI. 
+Tale classe ammette alcuni comandi, visualizzabili anche immettendo il comando help:
+- list-selectable *entity_name*: mostra le entità selezionabili per l'entità richiesta
+- list-selected *entity_name*: mostra le entità selezionate per l'entità richiesta
+- add-filter *entity_name* *string*: aggiunge alle entità selezionate di *entity_name* la stringa *string*
+- remove-filter *entity_name* *string*: rimuove dalle entità selezionate di *entity_name* la stringa *string*
+- get-services [filename]: stampa a schermo la lista dei servizi filtrati dalle entità correntemente selezionate. Se [filename] è popolato ed è un path valido ad un file, scrive il risultato sul file indicato. Se il file non esiste viene creato.
+
+La classe AppCLI interagisce con i vari Filter richiamando le funzioni per aggiungere o rimuovere le entità ai filtri. I model poi si occupano di richiamare ITrustedServiceAPI che provvedere ad eseguire le query con i filtri forniti.
+
+Le due implementazioni differiscono quindi solamente per come vengono processati gli input dell'utente.
+
 # Prerequisiti
 ## Windows   
 ### Installazione *Java Development Kit*
