@@ -1,6 +1,8 @@
 # Unit Tests
 ![image](https://user-images.githubusercontent.com/11331116/172049746-1fedea1f-bef4-4aac-8cde-fa91839c6114.png)
 
+Nella cartella principale del progetto è contenuto il report HTML dei test.
+
 # System Tests
 ## CLI
 | Summary | Pre-condition | Post-condition |
